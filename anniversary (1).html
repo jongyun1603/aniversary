@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỉ Niệm — 24 Mảnh Ghép</title>
+
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            cinema: {
+              bg: '#141114',
+              bg2: '#1d1719',
+              card: '#231c1f',
+              rose: '#e2a898',
+              amber: '#d4a373',
+              cream: '#f6f1e9',
+              ink: '#2b2220',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #141114;
+      --bg-warm: #1d1719;
+      --rose: #e2a898;
+      --amber: #d4a373;
+      --cream: #f6f1e9;
+      --ink: #2a211f;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(226, 168, 152, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 75%, rgba(212, 163, 115, 0.07), transparent 45%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-warm) 48%, #151114 100%);
+      color: #f4ece6;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Hạt bụi phim nhẹ */
+    .film-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 240, 225, 0.8) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141114;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(226, 168, 152, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 163, 115, 0.55);
+    }
+
+    /* Thẻ ảnh Polaroid giấy kem ấm */
+    .polaroid {
+      background: linear-gradient(165deg, #faf6ef 0%, #f3ece1 100%);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 12px 12px 22px 12px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, filter 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid::before {
+      /* Miếng băng dính giấy washi */
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 68px;
+      height: 18px;
+      background: rgba(226, 168, 152, 0.38);
+      border-left: 1px dashed rgba(255, 255, 255, 0.35);
+      border-right: 1px dashed rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      z-index: 3;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.015) !important;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.58),
+        0 0 28px rgba(226, 168, 152, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      z-index: 10;
+    }
+
+    .polaroid-photo-wrap {
+      background: #1b1618;
+      border-radius: 3px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid:hover .polaroid-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    /* Đường trục Timeline giữa trên desktop */
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.5px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(226, 168, 152, 0.35) 5%,
+        rgba(212, 163, 115, 0.28) 95%,
+        transparent 100%
+      );
+    }
+
+    @media (max-width: 767px) {
+      .timeline-line {
+        left: 18px;
+        transform: none;
+      }
+    }
+
+    /* Chấm sáng trạng thái chưa mở */
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    .dot-unread {
+      animation: softPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Hiệu ứng mở khóa ấm áp */
+    @keyframes warmGlow {
+      0%, 100% {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(226, 168, 152, 0.16);
+      }
+      50% {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 56px rgba(212, 163, 115, 0.28);
+      }
+    }
+    .unlocked-glow {
+      animation: warmGlow 4s infinite ease-in-out;
+    }
+
+    /* Fade in cho modal */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Glass bar */
+    .glass-bar {
+      background: rgba(20, 17, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 168, 152, 0.14);
+    }
+
+    .glass-card {
+      background: rgba(31, 25, 28, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 168, 152, 0.18);
+    }
+
+    /* ẩn thanh cuộn ngang trên mobile cho menu lọc chương */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cinema-rose/30 selection:text-cinema-cream">
+
+  <!-- Hiệu ứng nền bụi sáng & grain -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Thanh tiến trình & điều hướng cố định -->
+  <header id="sticky-bar" class="glass-bar sticky top-0 z-40 w-full transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Tiến độ -->
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="#hero" class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-cinema-cream shrink-0 hover:text-cinema-rose transition">
+            Kỉ Niệm
+          </a>
+          <div class="hidden sm:flex flex-col min-w-[160px] md:min-w-[200px]">
+            <div class="flex items-center justify-between text-[11px] text-cinema-cream/75 mb-1">
+              <span id="progress-label-desktop">Đã xem 0 / 24 cột mốc</span>
+              <span id="progress-percent-desktop" class="text-cinema-rose font-medium">0%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="progress-bar-desktop" class="h-full w-0 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút điều khiển bên phải -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-jump-final"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 hover:bg-white/10 border border-cinema-rose/25 text-cinema-cream transition"
+            title="Đi tới Lời nhắn cuối"
+          >
+            <span id="final-nav-icon" class="inline-flex items-center"></span>
+            <span class="hidden sm:inline">Lời nhắn cuối</span>
+          </button>
+
+          <button
+            id="btn-open-settings"
+            type="button"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-cinema-cream/75 hover:text-cinema-rose transition"
+            title="Thiết lập ảnh & video"
+            aria-label="Thiết lập"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress mobile -->
+      <div class="sm:hidden mt-2">
+        <div class="flex items-center justify-between text-[11px] text-cinema-cream/75 mb-1">
+          <span id="progress-label-mobile">Đã xem 0 / 24 cột mốc</span>
+          <span id="progress-percent-mobile" class="text-cinema-rose font-medium">0%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="progress-bar-mobile" class="h-full w-0 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber transition-all duration-500"></div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc chương -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Chọn chương">
+        <button data-filter="all" class="chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1b1414] transition">Tất cả</button>
+        <button data-filter="1" class="chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-cinema-cream/80 hover:bg-white/10 border border-white/10 transition">Chương 1</button>
+        <button data-filter="2" class="chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-cinema-cream/80 hover:bg-white/10 border border-white/10 transition">Chương 2</button>
+        <button data-filter="3" class="chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-cinema-cream/80 hover:bg-white/10 border border-white/10 transition">Chương 3</button>
+        <button data-filter="4" class="chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-cinema-cream/80 hover:bg-white/10 border border-white/10 transition">Chương 4</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="relative z-10">
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-[78vh] sm:min-h-[84vh] flex items-center justify-center px-4 py-16 text-center">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-cinema-rose/25 text-cinema-rose text-xs tracking-widest uppercase mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-cinema-rose"></span>
+          Cuốn sổ ảnh hoài niệm
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-cinema-cream drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+          Kỉ Niệm
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg md:text-xl text-cinema-cream/75 font-light leading-relaxed max-w-2xl mx-auto">
+          24 mảnh ghép từng đi qua cùng nhau — từ những tin nhắn đầu tiên đến lời chào tạm biệt.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            id="btn-start-journey"
+            type="button"
+            class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1a1313] font-semibold text-sm sm:text-base shadow-[0_12px_32px_rgba(226,168,152,0.28)] hover:shadow-[0_16px_42px_rgba(212,163,115,0.38)] hover:-translate-y-0.5 transition"
+          >
+            <span>Bắt đầu hành trình</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="mt-10 font-hand text-xl sm:text-2xl text-cinema-amber/80">
+          “Mở từng tấm ảnh, như lật lại từng thước phim cũ...”
+        </p>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline-section" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+      <div id="timeline-container" class="relative space-y-16 sm:space-y-24">
+        <!-- JS sẽ render 4 chương và 24 cột mốc tại đây -->
+      </div>
+    </section>
+
+    <!-- KHU VỰC LỜI NHẮN CUỐI CÙNG -->
+    <section id="final-section" class="max-w-4xl mx-auto px-4 sm:px-6 pb-28 pt-8">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.28em] text-cinema-rose/80 mb-2">Phần cuối cùng</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cinema-cream">Lời nhắn cuối cùng</h2>
+      </div>
+
+      <!-- Khung khóa (chưa đủ 24/24) -->
+      <div id="final-locked-card" class="glass-card rounded-3xl p-7 sm:p-12 text-center shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-white/5 border border-cinema-rose/30 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(226,168,152,0.12)]">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9 text-cinema-rose" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+
+        <h3 class="font-serif text-xl sm:text-2xl text-cinema-cream">
+          Mở khóa khi bạn đã xem trọn 24 cột mốc kỉ niệm
+        </h3>
+        <p id="final-lock-status" class="mt-3 text-sm sm:text-base text-cinema-cream/70">
+          Đã xem 0/24 • Còn 24 cột mốc nữa
+        </p>
+
+        <div class="max-w-md mx-auto mt-6">
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="final-lock-progress" class="h-full w-0 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <button
+          id="btn-next-unread"
+          type="button"
+          class="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1a1313] font-semibold text-sm hover:opacity-95 transition shadow-[0_10px_28px_rgba(226,168,152,0.22)]"
+        >
+          <span>Xem cột mốc chưa mở tiếp theo</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Khung đã mở khóa (24/24) -->
+      <div id="final-unlocked-card" class="hidden glass-card unlocked-glow rounded-3xl p-6 sm:p-10 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cinema-rose/15 border border-cinema-rose/35 text-cinema-rose text-xs font-medium mb-4">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>
+          Đã mở khóa lời nhắn cuối
+        </div>
+
+        <h3 class="font-serif text-2xl sm:text-3xl text-cinema-cream">
+          Cảm ơn bạn đã đi trọn cả 24 mảnh ghép
+        </h3>
+        <p class="mt-2 text-sm text-cinema-cream/70">
+          Nhấn nút bên dưới để mở video lời nhắn cuối cùng.
+        </p>
+
+        <button
+          id="btn-reveal-video"
+          type="button"
+          class="mt-6 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1a1313] font-semibold text-sm sm:text-base shadow-[0_12px_32px_rgba(226,168,152,0.28)] hover:scale-[1.02] transition"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <span>Mở video lời nhắn cuối (04:00)</span>
+        </button>
+
+        <!-- Trình phát video -->
+        <div id="video-player-wrap" class="hidden mt-8 text-left">
+          <div class="rounded-2xl overflow-hidden bg-black border border-cinema-rose/30 shadow-[0_0_40px_rgba(226,168,152,0.16)] aspect-video relative">
+            <video id="final-video-el" class="w-full h-full object-contain bg-black" controls playsinline preload="metadata">
+              Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+            <iframe
+              id="final-youtube-el"
+              class="hidden w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <p class="mt-3 text-center text-xs sm:text-sm text-cinema-amber/90 tracking-wide">
+            04:00 • Lời nhắn bằng giọng nói gửi đến bạn
+          </p>
+
+          <div id="video-missing-hint" class="hidden mt-4 rounded-xl bg-cinema-amber/10 border border-cinema-amber/30 px-4 py-3 text-xs sm:text-sm text-cinema-cream/85 text-center leading-relaxed">
+            Chưa tìm thấy file <code class="px-1.5 py-0.5 rounded bg-black/40 text-cinema-rose">./video.mp4</code>.
+            Hãy đặt file <code class="px-1.5 py-0.5 rounded bg-black/40 text-cinema-rose">video.mp4</code> cùng thư mục với
+            <code class="px-1.5 py-0.5 rounded bg-black/40 text-cinema-rose">index.html</code> hoặc mở biểu tượng bánh răng
+            <strong>Thiết lập</strong> để chọn file video từ máy / dán link YouTube.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-cinema-cream/45 px-4">
+      <p>Kỉ Niệm • Lưu giữ trọn vẹn 24 mảnh ghép đáng nhớ.</p>
+    </footer>
+  </main>
+
+  <!-- MODAL POLAROID CHI TIẾT -->
+  <div id="milestone-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div id="modal-backdrop" class="absolute inset-0"></div>
+    <div class="modal-animate relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#1d1719] border border-cinema-rose/25 shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
+      <!-- Nút đóng -->
+      <button
+        id="btn-close-modal"
+        type="button"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 text-cinema-cream flex items-center justify-center transition"
+        aria-label="Đóng"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Cột ảnh -->
+        <div class="lg:col-span-6 bg-[#130f11] p-4 sm:p-6 flex items-center justify-center">
+          <div class="w-full bg-cinema-cream p-3 pb-7 rounded-md shadow-2xl">
+            <div class="bg-[#191416] rounded-sm overflow-hidden flex items-center justify-center min-h-[240px] max-h-[60vh]">
+              <img id="modal-img" src="" alt="" class="w-full max-h-[60vh] object-contain" />
+              <div id="modal-img-fallback" class="hidden flex-col items-center justify-center text-center p-8 text-cinema-cream/65">
+                <svg class="w-12 h-12 mb-3 text-cinema-rose/60" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <div id="modal-fallback-num" class="font-serif text-lg text-cinema-cream/90"></div>
+                <div id="modal-fallback-path" class="mt-1 text-xs font-mono text-cinema-amber/80"></div>
+              </div>
+            </div>
+            <div class="mt-3 flex items-center justify-between px-1 text-[#4a3b37] font-hand text-xl">
+              <span id="modal-polaroid-num"></span>
+              <span id="modal-polaroid-badge"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột nội dung -->
+        <div class="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span id="modal-chapter-label" class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-cinema-amber"></span>
+              <span id="modal-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-cinema-rose/15 text-cinema-rose border border-cinema-rose/25"></span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/20">Đã xem</span>
+            </div>
+
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-cinema-cream leading-snug"></h3>
+
+            <div class="mt-5 pt-5 border-t border-white/10">
+              <p id="modal-note" class="text-sm sm:text-[15px] text-cinema-cream/85 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <!-- Links riêng cho Mốc 5 -->
+            <div id="modal-links" class="hidden mt-5 flex flex-col sm:flex-row gap-2.5"></div>
+          </div>
+
+          <!-- Điều hướng trước / sau -->
+          <div class="mt-8 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <button
+              id="btn-prev-milestone"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-cinema-cream transition disabled:opacity-35 disabled:cursor-not-allowed"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Mốc trước</span>
+            </button>
+
+            <span id="modal-counter" class="text-xs text-cinema-cream/55">1 / 24</span>
+
+            <button
+              id="btn-next-milestone"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1b1414] font-semibold text-xs sm:text-sm transition disabled:opacity-35 disabled:cursor-not-allowed"
+            >
+              <span>Mốc tiếp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THIẾT LẬP -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div id="settings-backdrop" class="absolute inset-0"></div>
+    <div class="modal-animate relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-[#1c1618] border border-cinema-rose/25 shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl text-cinema-cream">Thiết lập trang Kỉ Niệm</h3>
+          <p class="text-xs text-cinema-cream/60 mt-0.5">Quản lý ảnh, video cuối và nội dung lưu cục bộ trên trình duyệt này (IndexedDB).</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-cinema-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-white/10 px-4 gap-2 overflow-x-auto no-scrollbar bg-black/20">
+        <button data-tab="images" class="settings-tab px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-cinema-rose text-cinema-rose whitespace-nowrap">Ảnh cột mốc</button>
+        <button data-tab="video" class="settings-tab px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-cinema-cream/70 hover:text-cinema-cream whitespace-nowrap">Video cuối</button>
+        <button data-tab="content" class="settings-tab px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-cinema-cream/70 hover:text-cinema-cream whitespace-nowrap">Nội dung & Tiến độ</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+        <!-- TAB 1: ẢNH -->
+        <div id="tab-images" class="settings-panel space-y-5">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-semibold text-cinema-cream">Tải nhiều ảnh cùng lúc từ máy</h4>
+              <p class="text-xs text-cinema-cream/65 mt-1">
+                Hệ thống tự động khớp số <code class="text-cinema-rose">01</code>–<code class="text-cinema-rose">24</code> trong tên file (hoặc theo thứ tự nếu không có số) và lưu trong IndexedDB.
+              </p>
+            </div>
+            <label class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1b1414] text-xs font-semibold cursor-pointer hover:opacity-95 transition">
+              <span>Chọn nhiều ảnh</span>
+              <input id="input-bulk-images" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <div class="rounded-xl bg-cinema-amber/10 border border-cinema-amber/25 p-3.5 text-xs text-cinema-cream/80 leading-relaxed">
+            <strong>Khi xuất bản lên GitHub Pages / Netlify:</strong> đặt ảnh đúng tên vào thư mục
+            <code class="text-cinema-rose">./images/</code> như gợi ý từng mốc bên dưới (web tự thử cả <code class="text-cinema-rose">.jpg</code> và <code class="text-cinema-rose">.png</code>).
+          </div>
+
+          <div id="settings-images-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- JS render -->
+          </div>
+        </div>
+
+        <!-- TAB 2: VIDEO -->
+        <div id="tab-video" class="settings-panel hidden space-y-5">
+          <div class="space-y-3">
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-cinema-rose/40 transition">
+              <input type="radio" name="video-mode" value="local-path" class="mt-1 accent-[#e2a898]" checked />
+              <div>
+                <div class="text-sm font-semibold text-cinema-cream">File <code class="text-cinema-rose">./video.mp4</code> cùng thư mục (Mặc định)</div>
+                <div class="text-xs text-cinema-cream/65 mt-0.5">Khuyến nghị khi đưa lên GitHub Pages / Netlify.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-cinema-rose/40 transition">
+              <input type="radio" name="video-mode" value="youtube" class="mt-1 accent-[#e2a898]" />
+              <div class="w-full">
+                <div class="text-sm font-semibold text-cinema-cream">Link YouTube</div>
+                <div class="text-xs text-cinema-cream/65 mt-0.5 mb-2">Hỗ trợ link <code class="text-cinema-rose">watch</code>, <code class="text-cinema-rose">youtu.be</code> hoặc <code class="text-cinema-rose">shorts</code>.</div>
+                <input
+                  id="input-youtube-url"
+                  type="url"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-xs sm:text-sm text-cinema-cream focus:outline-none focus:border-cinema-rose"
+                />
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-cinema-rose/40 transition">
+              <input type="radio" name="video-mode" value="local-file" class="mt-1 accent-[#e2a898]" />
+              <div class="w-full">
+                <div class="text-sm font-semibold text-cinema-cream">Chọn file video (.mp4 / .webm) từ máy để xem thử ngay</div>
+                <div class="text-xs text-cinema-cream/65 mt-0.5 mb-2">Lưu cục bộ tạm thời trong trình duyệt này để test.</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="input-local-video" type="file" accept="video/mp4,video/webm,video/*" class="text-xs text-cinema-cream/75 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-cinema-rose/20 file:text-cinema-rose file:text-xs file:font-medium hover:file:bg-cinema-rose/30" />
+                  <span id="local-video-name" class="text-xs text-cinema-amber"></span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btn-save-video" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1b1414] text-xs font-semibold hover:opacity-95 transition">
+              Lưu nguồn video
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: NỘI DUNG & TIẾN ĐỘ -->
+        <div id="tab-content" class="settings-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white/5 border border-white/10">
+            <div>
+              <h4 class="text-sm font-semibold text-cinema-cream">Công cụ nhanh</h4>
+              <p class="text-xs text-cinema-cream/65 mt-0.5">Xuất cấu hình JSON hoặc đặt lại tiến độ để kiểm tra cổng khóa 24/24.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-export-json" type="button" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs text-cinema-cream transition">
+                Xuất JSON cấu hình
+              </button>
+              <button id="btn-reset-progress" type="button" class="px-4 py-2 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-400/30 text-xs text-red-200 transition">
+                Đặt lại tiến độ (0/24)
+              </button>
+            </div>
+          </div>
+
+          <div id="settings-content-list" class="space-y-3">
+            <!-- JS render -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhỏ (không dùng alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-5 py-2.5 rounded-full bg-[#2a2124] border border-cinema-rose/40 text-cinema-cream text-xs sm:text-sm shadow-2xl">
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DỮ LIỆU GỐC 4 CHƯƠNG & 24 CỘT MỐC (NGUYÊN VĂN)
+    ===================================================================== */
+    const CHAPTERS = [
+      { id: 1, label: 'Chương 1', title: 'Bắt đầu lại từ những tin nhắn đầu tiên' },
+      { id: 2, label: 'Chương 2', title: 'Từ buổi hẹn ngố tàu đến lời tỏ tình' },
+      { id: 3, label: 'Chương 3', title: 'Những lần đầu tiên thật ngốc nghếch' },
+      { id: 4, label: 'Chương 4', title: 'Đi qua bão giông, món quà rơi nước mắt & lời tạm biệt' },
+    ];
+
+    const DEFAULT_MILESTONES = [
+      {
+        id: 1, chapter: 1, img: '1.png', badge: '23/04',
+        title: 'Hai đứa nhắn lại với nhau sau 2 năm kh nhắn gì',
+        note: `Đây là tụi mình bắt đầu nhắn lại với nhau sau 1 tuần đá note nhau nè. Tự nhiên mơ thấy ôm Hà lúc về trường cái nhớ tới Hà xong bắt đầu để ý Hà hơn stalk Hà nhiều hơn dũng mò được cả tiktok với ig chả hiểu sao nhớ lại tên game liên quân Dũng nghĩ là Hà sẽ đặt tên mấy cái khác theo cái tên này ai ngờ thật. Lúc này siêu ngại luôn kiểu chả biết bắt chuyện làm sao. Trước lúc này Dũng còn mông lung kiểu liệu Dũng bắt đầu mối quan hệ này liệu có ổn không một người thì thích đi chơi 1 người thì thích ở nhà. Do Dũng stalk Hà nên bic Hà thích đi chơi hơn ở nhà nên cũng khá suy nghĩ. Nhưng mà sau câu nói trong đầu rằng “Mày hãy làm những gì mày cảm thấy bản thân đừng nuối tiếc là được” Thế là Dũng quyền định nhắn cho Hà Dũng muốn thử xem là tụi mình có thể đến được với nhau không. Không biết bắt chuyện sao nên lấy hết can đảm thả đại cái icon =))`
+      },
+      {
+        id: 2, chapter: 1, img: '2.png', badge: '26/04/2026',
+        title: 'Thoát khỏi vùng an toàn',
+        note: `Đây là lần đầu tiên đi chơi với một người khác giới luôn. Tự nhiên lúc đó Hà nhắn rủ Dũng đi coi phim Dũng cũng bất ngờ phết cũng sợ sệt kiểu ngại gặp Hà nhưng mà cuối cùng Dũng cũng quyết định thoát khỏi vùng an toàn của bản thân đi chơi với người mình thích. Và đây cũng là lần hẹn hò đầu tiên giữa Dũng và Hà. Dũng khá là bồi hồi mong chờ kiểu lần đầu gặp lại người mà trước giờ mình không dám nghĩ là sẽ gặp lại lần nữa. Trước lúc Hà tới Dũng còn luốn cuốn đến mức đi nhầm nhà vệ sinh hình như đợt đó có kể cho Hà. Và thật sự là sau khi gặp Hà Dũng ngại điên luôn chả biết làm gì chỉ tự nhắc bản thân là không ngại không ngại phải mở lời với Hà. Và vài hôm sau Hà có rủ Dũng đi uống nước lúc khuya và Hà là người chở uống nước gần trường Hà. Lúc đó chả hiểu sao Dũng lại đồng ý ngay lập tức với quyết định mà đó giờ Dũng chưa bao giờ nghĩ tới là Dũng dám làm đó là đi chơi khuya. Lén lút lẻn đi xong tụi mình ngồi nói chuyện đến khuya mới về. Khá buồn cười=)))`
+      },
+      {
+        id: 3, chapter: 1, img: '3.png', badge: 'Mốc 03',
+        title: 'Lần đầu xảy ra mâu thuẫn vì Hà bảo không hợp mindset',
+        note: `Lần này hình như tụi mình xảy ra mâu thuẫn gì đó và Hà kêu làm bạn thì được còn lâu dài thì không. Lúc này tụi mình có lời qua tiếng lại kiểu tranh luận thôi cái cuối cùng là Dũng nhắn một câu đến giờ Dũng vẫn còn nhớ. “Nếu sau này t trưởng thành hơn mà Hà còn độc thân thì lúc đó t sẽ đến tìm Hà” khá bựa =))) Dũng không hiểu sao lúc đó Dũng nghĩ là lúc đó Dũng sẽ quay lại tìm Hà với một bó hoa kiểu hỏi bạn Hà là Hà đang ở đâu để giả vờ tình cờ gặp nhau. Nghĩ lại thấy khá buồn cười. Tưởng mọi chuyện chấm dứt lúc đó khá buồn cái tự nhiên Hà nhắn lại là “T nhớ b” thề lúc đó tim Dũng nó đập liên hồi kiểu hy vọng vừa tắt nó lại nhen nhóm lại và tụi mình lại tiếp Dũng nhắn qua lại với nhau.`
+      },
+      {
+        id: 4, chapter: 1, img: '4.png', badge: '11/05',
+        title: 'Lần đầu quay lại ig và vẽ bông hoa đầu tiên tại đây',
+        note: `Đợt này Hà rủ Dũng qua ig để nghịch mấy cái tính năng vẽ khá bựa. Lúc đó chợt nhớ tới bông hoa đầu tiên Dũng vẽ cho Hà là bông hoa hồng hồi lớp 11 cái Dũng vẽ lại. Và bông hoa này cũng là bông hoa đầu tiên trong chuỗi những bông hoa sau đó. Có lẽ gần đây ít vẽ lại nhưng mà từ tháng trước vẫn đều đặn mỗi ngày một bông như một thói quen lâu lâu còn lên tiktok học cách vẽ hoa sao cho đẹp để mỗi ngày một bó khác nhau hehe.`
+      },
+      {
+        id: 5, chapter: 1, img: '5.png', badge: 'Mốc 05',
+        title: 'Đú đởn làm web cho Hà',
+        note: `=)) tự nhiên đợt đó muốn làm mấy cái web kiểu thả thính Hà tại thấy trên tiktok người ta làm nhiều quá muốn đú theo mà đợt đó cũng đang học code web nữa nên là muốn thử code cho Hà mấy cái web chơi và Hà khá là vui về web này nên Dũng cũng thấy mình làm cái này là đúng hihi. Nếu Hà muốn xem lại thì đây là link của 2 web Dũng từng làm cho Hà`,
+        links: [
+          { url: 'https://jongyun1603.github.io/heart/', label: 'Mở web Trái tim' },
+          { url: 'https://jongyun1603.github.io/nhanvaodisebiet/', label: 'Mở web Nhấn vào đi sẽ biết' },
+        ]
+      },
+      {
+        id: 6, chapter: 2, img: '6.png', badge: 'Mốc 06',
+        title: 'Anh em wibu về tổ',
+        note: `Má khá bựa tự nhiên đợt đó Hà rủ đi cafe hầu gái Dũng cũng thấy mắc cười tại coi trên tiktok nên cũng muốn đi thử xem sao. Tưởng đâu kế hoạch ma ai ngờ tụi mình vác đít đí thật. Khá xa nhma khấ vui. Má mới vô cổng thấy toàn anime là muốn về rồi =))). Doki doki fuwa fuwa oisikunade moi moi kiu bựa. Cũng là một trong những kỉ niệm đáng nhớ =))`
+      },
+      {
+        id: 7, chapter: 2, img: '7.png', badge: 'Mốc 07',
+        title: 'Đổi avatar thành Hà',
+        note: `Đợt này chuẩn bị vô quân sự Dũng thì sợ vào trong đâu Hà sẽ không biết Dũng làm gì Dũng cũng muốn quay lại cho Hà xem mọi lúc mọi nơi mọi thứ Dũng làm. Và quyết định của Dũng lại Dũng sẽ đổi avatar thành Hà để người khác biết Dũng đã có Hà rồi kkk. Clm mới đối được chưa tới 1 tiếng thấy Nguyện Hà mama gửi lời mời kết bạn ban đầu tưởng acc clone Hà nên tính accept nhma thôi hỏi Hà cho chắc mới lòi ra là mẹ của Hà nên Hà kêu block vội. Kỳ quân sự kéo dài như vô tận vào trong khá nhớ Hà làm gì cũng nhớ chỉ muốn ra nhanh nhất có thể để được gặp Hà. Và khá suôn sẻ.`
+      },
+      {
+        id: 8, chapter: 2, img: '8.png', badge: '02/09',
+        title: 'Chuẩn bị tỏ tình người mình yêu',
+        note: `Hehe đây có lẽ là bó hoa đầu tiên tui tặng cho Hà. Ban đầu tính là Hà đi quân sự xong mới tỏ tình cơ cái lúc đó sợ Hà vô đó bị mấy anh khác hớt tay trên Dũng sợ mất Hà lần nữa nên quyết định đẩy nhanh tốc độ để kịp tỏ tình Hà trước khi Hà vào quân sự. Dũng bắt con AI của dũng làm việc 24/7 tạo web nhanh nhất có thể tính code tay cơ mà sợ lâu. Sau đó là hỏi bạn bè coi chỗ nào đặt hoa đẹp tại trước giờ chưa mua hoa nên chả biết mua đâu hết. Cũng khá luống cuống còn hối người bán hoa giao đúng giờ cái người ta cọc ngang luôn =))) xong Dũng thấy lâu quá nên tự vác xe ra lấy luôn đợi giao sợ trễ. Ngồi bày đặt viết thư đồ chữ hơi xấu xíu =)). Lúc gặp Hà thì má nó những chữ ngồi nói trước gương nó bay hết luôn cái những gì muốn nói cứ nghẹn ngay cổ họng ấy. Lại còn chọn 2/9 làm ngày tỏ tình cho dễ nhớ nữa chứ. May quá là mọi chuyện khá thuận lợi kèm theo lời đồng ý của Hà. Lần đầu tỏ tình một người chuẩn bị kĩ lưỡng đến mức này một trải nghiệm chắc chắn sẽ không bao giờ quên.\n\nÀ thêm nữa là trước khi tỏ tình Hà thì Dũng cứ tưởng Hà kh thích Dũng nữa kiểu chả thèm nói yêu Dũng Dũng lại là một người ovtk rồi còn rối loạn lo âu má suy nghĩ siêu nhiều xong có nhiều lần Hà nói gì á làm dũng tổn thương đến mức lúc đó còn suy nghĩ là muốn dừng lại cơ thề khóc lụt nhà =)))) May là tui vẫn quyết định ở lại và đây là lựa chọn đúng nhất của tui`
+      },
+      {
+        id: 9, chapter: 2, img: '9.png', badge: 'Mốc 09',
+        title: 'Bữa cuối trước khi đi quân sự',
+        note: `=))) Dặn dò Hà mang đủ thứ xong muốn gặp bữa cuối trước khi Hà đi tại lúc đí sẽ nhớ Hà lắm nên muốn ở lại lâu hơn đến mức ông bà nội gọi kh thèm bắt máy luôn. Khá vui`
+      },
+      {
+        id: 10, chapter: 2, img: '10.png', badge: 'Mốc 10',
+        title: 'Hà đi quân sự và Dũng siêu nhớ Hà',
+        note: `Đợt này Hà đi quân sự thề thứ nhất là nhớ Hà vcl thứ hai là trong đó sợ Hà bị mấy tk đực trong đây dòm ngó nên là đầu lúc nào cũng trong trạng thái suy nghĩ huhu kh biết Hà làm gì ở đâu với ai. Xong có nhiều lúc tụi mình cũng cãi nhau nhỏ nhặt gì đó mà đều từ cái suy nghĩ của Dũng mà ra. 3 tuần mà cứ ngỡ trải qua 3 năm kh á đợi Hà ra lâu điên. May là Hà ra và đã quay lại bên tui hehe.`
+      },
+      {
+        id: 11, chapter: 3, img: '11.png', badge: 'Mốc 11',
+        title: 'Làm trend tiktok',
+        note: `đợt này không nhớ là ở trong quân sự hay ngoài tự nhiên tụi mình làm quả trend khá bựa cũng khá vui Dũng còn giữ video buồn cười vcd =)))`
+      },
+      {
+        id: 12, chapter: 3, img: '12.png', badge: 'Mốc 12',
+        title: 'Cứ đòi call video lúc tắm nên chụp để Hà đăng story',
+        note: `Đợt này mỗi lần dũng tắm cái Hà cứ kiu call video chắc giỡn tại lúc sau call thật kh nghe máy =))). Cái Hà kêu là tắm chụp mấy bức để Hà đăng story cái Dũng cũng làm theo riết thấy mình như bé cún nghe lời chủ nhân vậy á.`
+      },
+      {
+        id: 13, chapter: 3, img: '13.png', badge: 'Mốc 13',
+        title: 'Đi dạo :v',
+        note: `Tự nhiên lúc này chả biết làm gì cái rủ Hà đí dạo chơi chơi =))). Đi từ lớp dạy tới công viên xong vòng vòng hồi ghé lại GS25 ngồi chill chill khá bựa. Tính cosplay Low G ở circle K mà không có circle K ở gần đây T_T. Lần đầu đi dạo với Hà khá healing hehe.`
+      },
+      {
+        id: 14, chapter: 3, img: '14.png', badge: 'Mốc 14',
+        title: 'Lần đầu lẻn ra khỏi nhà lúc giữa đêm gặp nhau',
+        note: `Lần đầu nhớ Hà tới mức 11h 12h lẻn ra gặp Hà rồi đi dạo bằng chiến mã =))) chở vòng vòng xong ra công diên ngồi hóng gió đến 1-2h sáng. Lúc đó cứ lẻn lẻn như ăn trộm vậy á xong lúc về kh dám làm gì mạnh sợ phát ra tiếng ông bà nội xuống đấm =))). Sau lần này tụi mình gặp nhau giữa đêm liên tục khá là thú vị và đáng nhớ hahahaha.`
+      },
+      {
+        id: 15, chapter: 3, img: '15.png', badge: 'Mốc 15',
+        title: 'Lần đầu chụp photobooth',
+        note: `Hà rủ đi photobooth cũng là lần đầu Dũng đi chụp với ai đó tại trước đó chưa chụp bao giờ kể cả với bạn bè luôn. Lần đầu chụp nên cũng chả biết tạo dáng như nào cho chuẩn khá loay hoay may cũng ra vài bức được mỗi Hà đẹp còn Dũng bựa quá =)).`
+      },
+      {
+        id: 16, chapter: 3, img: '16.png', badge: 'Mốc 16',
+        title: 'Lần đầu đi chơi xa với Hà à đâu chơi cả ngày chứ',
+        note: `Đây chắc chắn là lần đầu tiên dành cả ngày để đi chơi với một người mà người đó còn là người yêu mình. Lên plan khá chỉnh chu sáng bắt đầu là đi sở thú nè đi cả sáng gặp nhiều động vật mà trước kia còn bé hay coi khá hoài niệm những kí ức đăng nhó được lưu lại ở đó nơi Dũng với Hà từng ghé qua mốt đí lại chắc nhớ lắm. Sau đó là tụi mình đi coi netflix and chill khá bựa. Tính coi anh đàm mà Hà lười quá cái đi coi phim luôn coi xong thì tụi mình lại gặp nhau nhma Hà buồn ngủ quá cái phải lụi về. Dành cả ngày bên nhau =)))`
+      },
+      {
+        id: 17, chapter: 3, img: '17.png', badge: 'Mốc 17',
+        title: 'Lần đầu đón sinh nhật với Hà',
+        note: `Trước sinh nhật 1-2 tuần Dũng ngồi suy nghĩ tặng quà gì bụa bụa thu hút nhất. Ban đầu tính là sẽ tặng set trò chơi búp bê baby cơ. Cái cuối cùng quyết định lại là sẽ tặng đồ handmade mà Hà lại thích hoa nữa nên là Dũng lên youtube học cách làm hoa bằng kẽm nhung. Mất tầm 2-3 ngày thức đến khuya làm bó hoa này. May là nhìn vẫn đẹp và Hà khá thích bó hoa ấy. Dũng cũng thấy Hà vui khi nhận nó nên cũng lên plan ngày nào đó làm tiếp một bó khác nữa.`
+      },
+      {
+        id: 18, chapter: 4, img: '18.png', badge: 'Mốc 18',
+        title: 'Lần đầu cận kề với lần chia tay nhất',
+        note: `Lần này Dũng phạm phải sai lầm và Hà muốn dừng lại với Dũng. Dũng khóc lên khóc xuống mặc dù biết Dũng sai nhma khi nghĩ đến việc phải dừng lại với Hà Dũng còn siêu siêu yêu cứ nghĩ tới là khóc mà khóc dai dẳng kh ngừng luôn. Cái Dũng với Hà lại gặp nhau xem phim bữa cuối tại lỡ đặt rồi lúc vô rạp thì chả còn tâm trạng muốn coi cứ nghĩ tới cảnh hết phim thì Hà cũng biến mất. Mắt cũng rưng rưng cũng có nén lại để kh cho Hà thấy xong cuối cùng Hà cũng thấy xong Hà ôm dũng cái nó ào ra một mạch luôn. Xong lúc chở Hà về vừa đí vừa khóc tiếp đến nhà Hà cái thấy Hà vẫn quyết đình dừng lại cái Dũng nhìn lại chỗ 2 tháng trước vừa đứng đó tỏ tình cái Dũng òa khóc siêu to. Lúc đó chả muốn về nhà Hà mà không quay lại dỗ chắc khóc ở đó đến sáng. Cuối cùng Hà vẫn quay lại và không dừng lại với dũng nữa. Dũng thật sự cảm ơn Hà vì đã ở lại với Dũng.`
+      },
+      {
+        id: 19, chapter: 4, img: '19.png', badge: 'Mốc 19',
+        title: 'Lần đầu thăm trường của Hà',
+        note: `=))) tự nhiên hôm đó rảnh rảnh muốn thăm trường Hà cái tụi mình đi vô thăm má siêu ngại Hà còn dắt ra giới thiệu với bạn bè thầy của Hà nữa thề lúc đó siêu siêu ngại luôn chỉ muốn tìm cái lỗ chui xuống. Thấy Hà vui vẻ với thầy bạn bè tự nhiên dũng cũng vui lây hehee.`
+      },
+      {
+        id: 20, chapter: 4, img: '20.png', badge: 'Mốc 20',
+        title: 'Lần đầu ngồi trong nhà Hà còn lắp ráp lego',
+        note: `Khá vui lần đầu tụi mình cùng làm cái gì đó với nhau. Lego date haahhah làm một cái bông hoa má mảnh lego nhỏ xíu à cả hai lòi mắt tìm mãi mới thấy cái ngồi làm từ 9h đến tận 12h hơn mới về ông nội thì ở nhà lo tk cu thì ngồi với gái chơi lego =))))`
+      },
+      {
+        id: 21, chapter: 4, img: '21.png', badge: 'Mốc 21',
+        title: 'Lần đầu đi bão',
+        note: `Dũng rất ghét nơi đông người nhma vì Hà muốn đi nên Dũng cũng muốn thử ra coi Việt Nam đá cuối cùng là tụi mình lại coi tiktok =)). Mỗi lần ghi bàn là hùa hô theo cũng chả biết ai ghi hay đội mình đang thắng hay thua. Trộm vìa là Việt Nam thắng. Nhma thay vì tụi mình đi bão thì Dũng lại dẫn Hà đi bida hahahaha =))))`
+      },
+      {
+        id: 22, chapter: 4, img: '22.png', badge: '19/11',
+        title: 'Thật sự đã khóc vì bất ngờ này',
+        note: `Cũng không phải lần đầu Hà tạo bất ngờ với những món quà này với Dũng. Lúc đó Dũng cũng biết trước là sẽ có quà cho mình ròi nhma lúc đó thấy mặt HÀ cứ xị ra Dũng cứ lo là Hà đang giận gì Dũng nên Dũng cùng hơi bùn xíu. Lúc về mở hộp qua ra khá bất ngờ luôn ban đầu là vui cái cầm thư lên đọc nước mắt nó rớt nó rớt vì xúc động. Dũng cảm ơn Nguyệt Hà rất nhiều!!!`
+      },
+      {
+        id: 23, chapter: 4, img: '23.png', badge: 'Mốc 23',
+        title: 'Lần đầu đi đú concert với nhau',
+        note: `Đợt này Hà có rủ đi coi âm nhạc ở ktx khu B, khá là vui mặc dù đợi ca sĩ ra hát hơi lâu nhma nguyên ngày hôm ấy khá trọn vẹn. Được nắm tay và đung đưa theo âm nhạc thứ mà mình thích nhất. Dũng yêu Hà`
+      },
+      {
+        id: 24, chapter: 4, img: '24.png', badge: 'Cuối',
+        title: 'Lần gặp cuối',
+        note: `mặc dù còn khá nhiều cột mốc lẫn kỉ niệm Dũng chưa nói tới. Nhma thay ngàn lời muốn nói chỉ gói lại hai chữ cảm ơn Nguyệt Hà. Cảm ơn vì đã đến bên Dũng mặc dù chuyện hôm nay đã xảy ra rồi không sớm thì muộn nó cũng sẽ tới. Dũng xin lỗi vì đã nói dối Hà Dũng xin lỗi vì đã giấu Hà chỉ vì sự ích kỉ không muốn mất Hà mà Dũng lại làm ra chuyện này. Dũng không mong Hà có thể tha thứ chắc chắn sẽ không. Nhưng mà trước khi dừng lại thì Dũng muốn gửi một số lời nhắn qua video bên dưới mong Hà sẽ dành thời gian để nghe!`
+      }
+    ];
+
+    /* =====================================================================
+       2. TRẠNG THÁI & LƯU TRỮ (localStorage + IndexedDB)
+    ===================================================================== */
+    const STORAGE_VIEWED_KEY = 'kiniem_viewed_v1';
+    const DB_NAME = 'kiniem_db_v1';
+    const DB_VERSION = 1;
+
+    let db = null;
+    let milestones = DEFAULT_MILESTONES.map(m => ({ ...m }));
+    let customImages = {}; // { [id]: objectUrl }
+    let videoConfig = { mode: 'local-path', youtubeUrl: '', localFileName: '' };
+    let localVideoObjectUrl = null;
+    let viewedSet = loadViewedSet();
+    let currentFilter = 'all';
+    let currentModalId = null;
+
+    function loadViewedSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_VIEWED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveViewedSet() {
+      try {
+        localStorage.setItem(STORAGE_VIEWED_KEY, JSON.stringify(Array.from(viewedSet)));
+      } catch {}
+    }
+
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains('images')) idb.createObjectStore('images');
+          if (!idb.objectStoreNames.contains('meta')) idb.createObjectStore('meta');
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function idbGet(store, key) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(undefined);
+        const tx = db.transaction(store, 'readonly');
+        const req = tx.objectStore(store).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(undefined);
+      });
+    }
+
+    function idbSet(store, key, val) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).put(val, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    function idbDel(store, key) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).delete(key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    function idbGetAllEntries(store) {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        const tx = db.transaction(store, 'readonly');
+        const os = tx.objectStore(store);
+        const keysReq = os.getAllKeys();
+        keysReq.onsuccess = async () => {
+          const keys = keysReq.result || [];
+          const out = [];
+          for (const k of keys) {
+            const v = await idbGet(store, k);
+            out.push([k, v]);
+          }
+          resolve(out);
+        };
+        keysReq.onerror = () => resolve([]);
+      });
+    }
+
+    /* =====================================================================
+       3. TIỆN ÍCH HIỂN THỊ & TOAST
+    ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getImageCandidates(defaultPath) {
+      const base = defaultPath.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+      const extMatch = defaultPath.match(/\.(jpg|jpeg|png|webp)$/i);
+      const primary = extMatch ? extMatch[0].toLowerCase() : '.jpg';
+      const alt = primary === '.png' ? '.jpg' : '.png';
+      return [`./${base}${primary}`, `./${base}${alt}`];
+    }
+
+    function attachSmartImage(imgEl, fallbackEl, milestone) {
+      if (customImages[milestone.id]) {
+        fallbackEl.classList.add('hidden');
+        fallbackEl.classList.remove('flex');
+        imgEl.classList.remove('hidden');
+        imgEl.src = customImages[milestone.id];
+        imgEl.onerror = null;
+        return;
+      }
+      const candidates = getImageCandidates(milestone.img);
+      let idx = 0;
+      fallbackEl.classList.add('hidden');
+      fallbackEl.classList.remove('flex');
+      imgEl.classList.remove('hidden');
+      imgEl.onerror = () => {
+        idx++;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+          fallbackEl.classList.add('flex');
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      const patterns = [
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+      ];
+      for (const p of patterns) {
+        const m = url.match(p);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    /* =====================================================================
+       4. RENDER TIMELINE
+    ===================================================================== */
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = '';
+
+      const chaptersToShow = currentFilter === 'all'
+        ? CHAPTERS
+        : CHAPTERS.filter(c => c.id === Number(currentFilter));
+
+      chaptersToShow.forEach((chapter) => {
+        const section = document.createElement('div');
+        section.className = 'relative';
+
+        // Header chương
+        const header = document.createElement('div');
+        header.className = 'text-center mb-12 sm:mb-16 relative z-10';
+        header.innerHTML = `
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-cinema-rose/25 text-cinema-rose text-xs tracking-[0.2em] uppercase mb-3">
+            ${chapter.label}
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cinema-cream max-w-2xl mx-auto leading-snug">
+            “${chapter.title}”
+          </h2>
+        `;
+        section.appendChild(header);
+
+        // Wrapper timeline có đường dọc giữa
+        const listWrap = document.createElement('div');
+        listWrap.className = 'relative pt-2 pb-4';
+        listWrap.innerHTML = '<div class="timeline-line" aria-hidden="true"></div>';
+
+        const list = document.createElement('div');
+        list.className = 'space-y-12 sm:space-y-16 relative z-10';
+
+        const items = milestones.filter(m => m.chapter === chapter.id);
+        items.forEach((m) => {
+          const isLeft = m.id % 2 === 1;
+          const isViewed = viewedSet.has(m.id);
+          const tiltDeg = ((m.id % 5) - 2) * 0.9; // góc nghiêng tinh tế -1.8 đến +1.8
+
+          const row = document.createElement('div');
+          row.id = `milestone-card-${m.id}`;
+          row.className = 'relative grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-12 pl-10 md:pl-0';
+
+          // Chấm mốc trên trục
+          const node = document.createElement('div');
+          node.className = `absolute left-[11px] md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 z-20 transition-all duration-300 ${
+            isViewed
+              ? 'bg-cinema-rose border-cinema-cream shadow-[0_0_12px_rgba(226,168,152,0.85)]'
+              : 'bg-[#1d1719] border-cinema-amber/70'
+          }`;
+          row.appendChild(node);
+
+          // Cột rỗng để so le trái/phải trên desktop
+          const spacer = document.createElement('div');
+          spacer.className = `hidden md:block ${isLeft ? 'md:order-2' : 'md:order-1'}`;
+
+          // Cột thẻ Polaroid
+          const cardCol = document.createElement('div');
+          cardCol.className = `${isLeft ? 'md:order-1 md:pr-4' : 'md:order-2 md:pl-4'} flex ${isLeft ? 'md:justify-end' : 'md:justify-start'}`;
+
+          const card = document.createElement('article');
+          card.className = 'polaroid w-full max-w-[390px]';
+          card.style.transform = `rotate(${tiltDeg}deg)`;
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `Mở cột mốc ${pad2(m.id)}: ${m.title}`);
+
+          const excerpt = m.note.replace(/\s+/g, ' ').trim();
+
+          card.innerHTML = `
+            <div class="polaroid-photo-wrap">
+              <img alt="${m.title.replace(/"/g, '&quot;')}" loading="lazy" />
+              <div class="polaroid-fallback hidden absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#231b1d] to-[#171214] text-cinema-cream/70">
+                <svg class="w-9 h-9 mb-2 text-cinema-rose/55" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="font-serif text-sm text-cinema-cream/90">Mốc ${pad2(m.id)}</span>
+                <span class="mt-1 text-[11px] font-mono text-cinema-amber/80">${m.img}</span>
+              </div>
+
+              <!-- Số mốc -->
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm text-[11px] font-medium text-cinema-cream tracking-wider">
+                #${pad2(m.id)}
+              </span>
+
+              <!-- Badge ngày/nhãn -->
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#1d1719]/80 backdrop-blur-sm border border-cinema-rose/30 text-[11px] font-medium text-cinema-rose">
+                ${m.badge}
+              </span>
+            </div>
+
+            <div class="mt-3.5 px-1">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-hand text-lg text-[#7c625a]">Kỉ niệm ${pad2(m.id)}</span>
+                ${
+                  isViewed
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-full">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Đã xem
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8b5e4b] bg-[#e2a898]/25 px-2 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#c97a63] dot-unread"></span>
+                        Chưa mở
+                       </span>`
+                }
+              </div>
+
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-[#231b19] leading-snug">
+                ${m.title}
+              </h3>
+
+              <p class="mt-1.5 text-xs text-[#5d4d48] truncate">
+                ${excerpt}
+              </p>
+            </div>
+          `;
+
+          attachSmartImage(
+            card.querySelector('img'),
+            card.querySelector('.polaroid-fallback'),
+            m
+          );
+
+          card.addEventListener('click', () => openMilestoneModal(m.id));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openMilestoneModal(m.id);
+            }
+          });
+
+          cardCol.appendChild(card);
+          row.appendChild(cardCol);
+          row.appendChild(spacer);
+          list.appendChild(row);
+        });
+
+        listWrap.appendChild(list);
+        section.appendChild(listWrap);
+        container.appendChild(section);
+      });
+
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       5. TIẾN ĐỘ & CỔNG KHÓA VIDEO
+    ===================================================================== */
+    function updateProgressUI() {
+      const count = viewedSet.size;
+      const total = milestones.length;
+      const pct = Math.round((count / total) * 100);
+      const remaining = Math.max(0, total - count);
+
+      document.getElementById('progress-label-desktop').textContent = `Đã xem ${count} / ${total} cột mốc`;
+      document.getElementById('progress-percent-desktop').textContent = `${pct}%`;
+      document.getElementById('progress-bar-desktop').style.width = `${pct}%`;
+
+      document.getElementById('progress-label-mobile').textContent = `Đã xem ${count} / ${total} cột mốc`;
+      document.getElementById('progress-percent-mobile').textContent = `${pct}%`;
+      document.getElementById('progress-bar-mobile').style.width = `${pct}%`;
+
+      const navIcon = document.getElementById('final-nav-icon');
+      const lockedCard = document.getElementById('final-locked-card');
+      const unlockedCard = document.getElementById('final-unlocked-card');
+
+      if (count >= total) {
+        navIcon.innerHTML = `<svg class="w-3.5 h-3.5 text-cinema-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>`;
+        lockedCard.classList.add('hidden');
+        unlockedCard.classList.remove('hidden');
+      } else {
+        navIcon.innerHTML = `<svg class="w-3.5 h-3.5 text-cinema-rose" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        lockedCard.classList.remove('hidden');
+        unlockedCard.classList.add('hidden');
+        document.getElementById('final-lock-status').textContent = `Đã xem ${count}/${total} • Còn ${remaining} cột mốc nữa`;
+        document.getElementById('final-lock-progress').style.width = `${pct}%`;
+      }
+    }
+
+    /* =====================================================================
+       6. MODAL CHI TIẾT CỘT MỐC
+    ===================================================================== */
+    function openMilestoneModal(id) {
+      const m = milestones.find(item => item.id === id);
+      if (!m) return;
+      currentModalId = id;
+
+      // Đánh dấu đã xem
+      if (!viewedSet.has(id)) {
+        viewedSet.add(id);
+        saveViewedSet();
+        renderTimeline();
+        if (viewedSet.size === milestones.length) {
+          showToast('Bạn đã mở khóa Lời nhắn cuối cùng!');
+        }
+      }
+
+      const chapterObj = CHAPTERS.find(c => c.id === m.chapter);
+      document.getElementById('modal-chapter-label').textContent = chapterObj ? chapterObj.label : '';
+      document.getElementById('modal-badge').textContent = m.badge;
+      document.getElementById('modal-title').textContent = m.title;
+      document.getElementById('modal-note').textContent = m.note;
+      document.getElementById('modal-polaroid-num').textContent = `#${pad2(m.id)}`;
+      document.getElementById('modal-polaroid-badge').textContent = m.badge;
+      document.getElementById('modal-fallback-num').textContent = `Mốc ${pad2(m.id)}`;
+      document.getElementById('modal-fallback-path').textContent = m.img;
+      document.getElementById('modal-counter').textContent = `${m.id} / ${milestones.length}`;
+
+      attachSmartImage(
+        document.getElementById('modal-img'),
+        document.getElementById('modal-img-fallback'),
+        m
+      );
+
+      // Links riêng cho Mốc 5
+      const linksEl = document.getElementById('modal-links');
+      if (m.links && m.links.length) {
+        linksEl.innerHTML = m.links.map(l => `
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-cinema-rose/15 hover:bg-cinema-rose/25 border border-cinema-rose/35 text-cinema-rose text-xs sm:text-sm font-medium transition">
+            <span>${l.label}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        `).join('');
+        linksEl.classList.remove('hidden');
+      } else {
+        linksEl.innerHTML = '';
+        linksEl.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-milestone').disabled = (id <= 1);
+      document.getElementById('btn-next-milestone').disabled = (id >= milestones.length);
+
+      const modal = document.getElementById('milestone-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMilestoneModal() {
+      const modal = document.getElementById('milestone-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      currentModalId = null;
+    }
+
+    /* =====================================================================
+       7. TRÌNH PHÁT VIDEO CUỐI
+    ===================================================================== */
+    function loadVideoIntoPlayer() {
+      const videoEl = document.getElementById('final-video-el');
+      const ytEl = document.getElementById('final-youtube-el');
+      const hintEl = document.getElementById('video-missing-hint');
+
+      hintEl.classList.add('hidden');
+      videoEl.pause();
+      videoEl.classList.add('hidden');
+      ytEl.classList.add('hidden');
+      ytEl.src = '';
+
+      if (videoConfig.mode === 'youtube') {
+        const ytId = extractYoutubeId(videoConfig.youtubeUrl);
+        if (ytId) {
+          ytEl.src = `https://www.youtube.com/embed/${ytId}?rel=0`;
+          ytEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      if (videoConfig.mode === 'local-file' && localVideoObjectUrl) {
+        videoEl.src = localVideoObjectUrl;
+        videoEl.classList.remove('hidden');
+        videoEl.onerror = () => hintEl.classList.remove('hidden');
+        return;
+      }
+
+      // Mặc định ./video.mp4
+      videoEl.src = './video.mp4';
+      videoEl.classList.remove('hidden');
+      videoEl.onerror = () => hintEl.classList.remove('hidden');
+    }
+
+    /* =====================================================================
+       8. NGĂN KÉO THIẾT LẬP
+    ===================================================================== */
+    function openSettings() {
+      renderSettingsImagesList();
+      renderSettingsContentList();
+      syncVideoSettingsUI();
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettings() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function syncVideoSettingsUI() {
+      const radios = document.querySelectorAll('input[name="video-mode"]');
+      radios.forEach(r => { r.checked = (r.value === videoConfig.mode); });
+      document.getElementById('input-youtube-url').value = videoConfig.youtubeUrl || '';
+      document.getElementById('local-video-name').textContent = videoConfig.localFileName || '';
+    }
+
+    function renderSettingsImagesList() {
+      const list = document.getElementById('settings-images-list');
+      list.innerHTML = '';
+      milestones.forEach(m => {
+        const hasCustom = Boolean(customImages[m.id]);
+        const item = document.createElement('div');
+        item.className = 'flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10';
+        item.innerHTML = `
+          <div class="w-14 h-14 rounded-lg bg-black/40 overflow-hidden shrink-0 flex items-center justify-center border border-white/10">
+            ${hasCustom
+              ? `<img src="${customImages[m.id]}" alt="" class="w-full h-full object-cover" />`
+              : `<span class="text-xs font-mono text-cinema-cream/55">${pad2(m.id)}</span>`
+            }
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-semibold text-cinema-cream truncate">#${pad2(m.id)} — ${m.title}</div>
+            <div class="text-[11px] font-mono text-cinema-amber/80 mt-0.5">Gợi ý: ${m.img.replace('images/', '')}</div>
+            <div class="mt-2 flex items-center gap-2">
+              <label class="px-2.5 py-1 rounded-full bg-cinema-rose/20 hover:bg-cinema-rose/30 text-cinema-rose text-[11px] font-medium cursor-pointer transition">
+                Chọn ảnh
+                <input type="file" accept="image/*" class="hidden single-img-input" data-id="${m.id}" />
+              </label>
+              ${hasCustom
+                ? `<button type="button" data-del-id="${m.id}" class="del-img-btn px-2.5 py-1 rounded-full bg-white/10 hover:bg-red-500/25 text-cinema-cream/75 hover:text-red-200 text-[11px] transition">Xóa</button>`
+                : ''
+              }
+            </div>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      list.querySelectorAll('.single-img-input').forEach(inp => {
+        inp.addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const id = Number(inp.dataset.id);
+          await saveCustomImageBlob(id, file);
+          renderSettingsImagesList();
+          renderTimeline();
+          showToast(`Đã cập nhật ảnh cho Mốc ${pad2(id)}`);
+        });
+      });
+
+      list.querySelectorAll('.del-img-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.delId);
+          if (customImages[id]) {
+            URL.revokeObjectURL(customImages[id]);
+            delete customImages[id];
+          }
+          await idbDel('images', id);
+          renderSettingsImagesList();
+          renderTimeline();
+          showToast(`Đã xóa ảnh tạm Mốc ${pad2(id)}`);
+        });
+      });
+    }
+
+    async function saveCustomImageBlob(id, blob) {
+      if (customImages[id]) URL.revokeObjectURL(customImages[id]);
+      customImages[id] = URL.createObjectURL(blob);
+      await idbSet('images', id, blob);
+    }
+
+    function renderSettingsContentList() {
+      const wrap = document.getElementById('settings-content-list');
+      wrap.innerHTML = '';
+      milestones.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-white/5 border border-white/10 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-cinema-amber">Mốc ${pad2(m.id)} • ${m.badge}</span>
+            <button type="button" data-save-id="${m.id}" class="save-content-btn px-3 py-1 rounded-full bg-cinema-rose/20 hover:bg-cinema-rose/35 text-cinema-rose text-xs font-medium transition">
+              Lưu thay đổi
+            </button>
+          </div>
+          <input type="text" data-title-id="${m.id}" value="${m.title.replace(/"/g, '&quot;')}"
+            class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-xs sm:text-sm text-cinema-cream focus:outline-none focus:border-cinema-rose" />
+          <textarea rows="3" data-note-id="${m.id}"
+            class="w-full px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-cinema-cream/85 leading-relaxed focus:outline-none focus:border-cinema-rose">${m.note}</textarea>
+        `;
+        wrap.appendChild(card);
+      });
+
+      wrap.querySelectorAll('.save-content-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.saveId);
+          const titleVal = wrap.querySelector(`[data-title-id="${id}"]`).value.trim();
+          const noteVal = wrap.querySelector(`[data-note-id="${id}"]`).value;
+          const m = milestones.find(item => item.id === id);
+          if (!m) return;
+          m.title = titleVal || m.title;
+          m.note = noteVal;
+          await idbSet('meta', 'milestones_override', milestones.map(({ id, title, note }) => ({ id, title, note })));
+          renderTimeline();
+          showToast(`Đã lưu nội dung Mốc ${pad2(id)}`);
+        });
+      });
+    }
+
+    /* =====================================================================
+       9. HIỆU ỨNG BỤI SÁNG VÀNG NHẸ (CANVAS)
+    ===================================================================== */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(42, Math.floor(window.innerWidth / 34));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: -Math.random() * 0.2 - 0.05,
+          a: Math.random() * 0.35 + 0.1,
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 182, 140, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    /* =====================================================================
+       10. KHỞI TẠO & GẮN SỰ KIỆN
+    ===================================================================== */
+    async function initApp() {
+      initDustCanvas();
+
+      db = await openDB();
+      if (db) {
+        // Khôi phục ảnh tùy chỉnh
+        const imgEntries = await idbGetAllEntries('images');
+        for (const [key, blob] of imgEntries) {
+          if (blob instanceof Blob) {
+            customImages[Number(key)] = URL.createObjectURL(blob);
+          }
+        }
+        // Khôi phục ghi chú/tiêu đề chỉnh sửa
+        const overrides = await idbGet('meta', 'milestones_override');
+        if (Array.isArray(overrides)) {
+          overrides.forEach(ov => {
+            const target = milestones.find(m => m.id === ov.id);
+            if (target) {
+              target.title = ov.title ?? target.title;
+              target.note = ov.note ?? target.note;
+            }
+          });
+        }
+        // Khôi phục cấu hình video
+        const savedVideoCfg = await idbGet('meta', 'video_config');
+        if (savedVideoCfg) {
+          videoConfig = { ...videoConfig, ...savedVideoCfg };
+        }
+        const savedVideoBlob = await idbGet('meta', 'local_video_blob');
+        if (savedVideoBlob instanceof Blob) {
+          localVideoObjectUrl = URL.createObjectURL(savedVideoBlob);
+        }
+      }
+
+      renderTimeline();
+
+      // Nút bắt đầu hành trình
+      document.getElementById('btn-start-journey').addEventListener('click', () => {
+        const first = document.getElementById('milestone-card-1');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Nút cuộn tới Lời nhắn cuối
+      document.getElementById('btn-jump-final').addEventListener('click', () => {
+        document.getElementById('final-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Bộ lọc chương
+      document.querySelectorAll('.chapter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.chapter-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-cinema-rose to-cinema-amber text-[#1b1414] transition';
+            } else {
+              b.className = 'chapter-btn shrink-0 px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-cinema-cream/80 hover:bg-white/10 border border-white/10 transition';
+            }
+          });
+          renderTimeline();
+          document.getElementById('timeline-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Nút "Xem cột mốc chưa mở tiếp theo"
+      document.getElementById('btn-next-unread').addEventListener('click', () => {
+        const nextUnread = milestones.find(m => !viewedSet.has(m.id));
+        if (!nextUnread) return;
+        if (currentFilter !== 'all' && Number(currentFilter) !== nextUnread.chapter) {
+          document.querySelector('.chapter-btn[data-filter="all"]').click();
+        }
+        setTimeout(() => {
+          const cardEl = document.getElementById(`milestone-card-${nextUnread.id}`);
+          if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => openMilestoneModal(nextUnread.id), 350);
+        }, 120);
+      });
+
+      // Mở video lời nhắn cuối
+      document.getElementById('btn-reveal-video').addEventListener('click', () => {
+        const wrap = document.getElementById('video-player-wrap');
+        wrap.classList.remove('hidden');
+        loadVideoIntoPlayer();
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Modal sự kiện
+      document.getElementById('btn-close-modal').addEventListener('click', closeMilestoneModal);
+      document.getElementById('modal-backdrop').addEventListener('click', closeMilestoneModal);
+      document.getElementById('btn-prev-milestone').addEventListener('click', () => {
+        if (currentModalId && currentModalId > 1) openMilestoneModal(currentModalId - 1);
+      });
+      document.getElementById('btn-next-milestone').addEventListener('click', () => {
+        if (currentModalId && currentModalId < milestones.length) openMilestoneModal(currentModalId + 1);
+      });
+
+      // Phím tắt bàn phím
+      document.addEventListener('keydown', (e) => {
+        if (currentModalId !== null) {
+          if (e.key === 'Escape') closeMilestoneModal();
+          else if (e.key === 'ArrowLeft' && currentModalId > 1) openMilestoneModal(currentModalId - 1);
+          else if (e.key === 'ArrowRight' && currentModalId < milestones.length) openMilestoneModal(currentModalId + 1);
+        } else if (e.key === 'Escape' && !document.getElementById('settings-modal').classList.contains('hidden')) {
+          closeSettings();
+        }
+      });
+
+      // Settings Modal
+      document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+      document.getElementById('btn-close-settings').addEventListener('click', closeSettings);
+      document.getElementById('settings-backdrop').addEventListener('click', closeSettings);
+
+      document.querySelectorAll('.settings-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.settings-tab').forEach(t => {
+            t.className = t === tab
+              ? 'settings-tab px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-cinema-rose text-cinema-rose whitespace-nowrap'
+              : 'settings-tab px-4 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-cinema-cream/70 hover:text-cinema-cream whitespace-nowrap';
+          });
+          document.querySelectorAll('.settings-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+        });
+      });
+
+      // Bulk upload images
+      document.getElementById('input-bulk-images').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        let matched = 0;
+        const usedIds = new Set();
+
+        // Pass 1: khớp theo số 01-24 trong tên file
+        for (const f of files) {
+          const m = f.name.match(/(?:^|\D)(0?[1-9]|1\d|2[0-4])(?:\D|$)/);
+          if (m) {
+            const id = Number(m[1]);
+            if (id >= 1 && id <= 24 && !usedIds.has(id)) {
+              await saveCustomImageBlob(id, f);
+              usedIds.add(id);
+              matched++;
+            }
+          }
+        }
+        // Pass 2: file chưa khớp thì gán lần lượt vào mốc trống tiếp theo
+        for (const f of files) {
+          const hasMatch = f.name.match(/(?:^|\D)(0?[1-9]|1\d|2[0-4])(?:\D|$)/);
+          if (!hasMatch) {
+            const free = milestones.find(item => !usedIds.has(item.id));
+            if (free) {
+              await saveCustomImageBlob(free.id, f);
+              usedIds.add(free.id);
+              matched++;
+            }
+          }
+        }
+
+        renderSettingsImagesList();
+        renderTimeline();
+        showToast(`Đã tải lên và khớp ${matched} ảnh.`);
+        e.target.value = '';
+      });
+
+      // Local video file
+      document.getElementById('input-local-video').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (localVideoObjectUrl) URL.revokeObjectURL(localVideoObjectUrl);
+        localVideoObjectUrl = URL.createObjectURL(file);
+        videoConfig.localFileName = file.name;
+        document.getElementById('local-video-name').textContent = file.name;
+        await idbSet('meta', 'local_video_blob', file);
+        showToast('Đã nạp file video cục bộ.');
+      });
+
+      // Save video config
+      document.getElementById('btn-save-video').addEventListener('click', async () => {
+        const selected = document.querySelector('input[name="video-mode"]:checked');
+        videoConfig.mode = selected ? selected.value : 'local-path';
+        videoConfig.youtubeUrl = document.getElementById('input-youtube-url').value.trim();
+        await idbSet('meta', 'video_config', videoConfig);
+        if (!document.getElementById('video-player-wrap').classList.contains('hidden')) {
+          loadVideoIntoPlayer();
+        }
+        showToast('Đã lưu cấu hình nguồn video.');
+      });
+
+      // Export JSON
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const data = { chapters: CHAPTERS, milestones, videoConfig };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kiniem-config.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Đã xuất file kiniem-config.json');
+      });
+
+      // Reset progress
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        viewedSet.clear();
+        saveViewedSet();
+        document.getElementById('video-player-wrap').classList.add('hidden');
+        renderTimeline();
+        showToast('Đã đặt lại tiến độ về 0/24 cột mốc.');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
